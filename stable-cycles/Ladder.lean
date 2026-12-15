@@ -669,3 +669,62 @@ theorem universal (a b : Nat) (ha : 3 ≤ a) (hb : 2 ≤ b) :
 #print axioms ladder
 end Ladder
 
+
+namespace Ladder
+
+/-- Vertex membership means occurrence at an endpoint. The list may repeat
+an endpoint, but its support is a finite set. -/
+def support (E : Graph) : List V := E.map Prod.fst ++ E.map Prod.snd
+
+theorem cycle_in_support (E : Graph) (c : List V)
+    (h : ∀ e ∈ steps c, Adj E e.1 e.2) (x : V) (hx : x ∈ c) : x ∈ support E := by
+  have eq : (steps c).map Prod.fst = c := by
+    apply List.map_fst_zip
+    simp; omega
+  rw [←eq] at hx
+  obtain ⟨⟨u,v⟩,he,rfl⟩ := List.mem_map.mp hx
+  unfold support
+  rw [List.mem_append]
+  rcases h _ he with h|h
+  · exact .inl (List.mem_map_of_mem (f := Prod.fst) h)
+  · exact .inr (List.mem_map_of_mem (f := Prod.snd) h)
+
+theorem finite_certificate (a b : Nat) (ha : 3 ≤ a) (hb : 2 ≤ b) :
+    ∃ E : Graph, Simple E ∧ E.length = (a*b+3)+a+b+1 ∧
+      support E ≠ [] ∧ ∀ x ∈ support E, ∃ c : List V,
+        c.length = a*b+3 ∧ c.Nodup ∧ x ∉ c ∧
+        (∀ y ∈ c, y ∈ support E) ∧ (∀ e ∈ steps c, Adj E e.1 e.2) := by
+  obtain ⟨E,hE,hL,h⟩ := universal a b ha hb
+  refine ⟨E,hE,hL,?_,?_⟩
+  · intro empty
+    have u := congrArg List.length empty
+    simp [support,hL] at u
+  · intro x _
+    obtain ⟨c,len,nd,hx,ht⟩ := h x
+    exact ⟨c,len,nd,hx,cycle_in_support E c ht,ht⟩
+
+/-- A natural-number characterization of ceil(2 sqrt(n−1)) when n=ab+3.
+Writing d=a+b+1, we show (d−1)² < 4(n−1) ≤ d². -/
+theorem near_square (a b : Nat) (ha : 3 ≤ a) (hb : 2 ≤ b)
+    (hab : a ≤ b+2) (hba : b ≤ a+2) :
+    (a+b)*(a+b) < 4*(a*b+2) ∧ 4*(a*b+2) ≤ (a+b+1)*(a+b+1) := by
+  have cases : a = b ∨ a = b+1 ∨ a = b+2 ∨ b = a+1 ∨ b = a+2 := by omega
+  rcases cases with rfl|rfl|rfl|rfl|rfl <;>
+    simp only [Nat.add_mul,Nat.mul_add,Nat.one_mul,Nat.mul_one] <;> omega
+
+theorem matching_numeric_lower (a b e : Nat) (ha : 3 ≤ a) (hb : 2 ≤ b)
+    (hab : a ≤ b+2) (hba : b ≤ a+2)
+    (bound : 4*(a*b+2) ≤ (e-(a*b+3))*(e-(a*b+3))) :
+    (a*b+3)+a+b+1 ≤ e := by
+  have h := (near_square a b ha hb hab hba).1
+  apply Classical.byContradiction
+  intro high
+  have q : e-(a*b+3) ≤ a+b := by omega
+  have bad := Nat.mul_le_mul q q
+  omega
+
+#print axioms finite_certificate
+#print axioms near_square
+#print axioms matching_numeric_lower
+end Ladder
+
