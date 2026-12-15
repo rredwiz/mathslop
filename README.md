@@ -6,18 +6,20 @@ If you only read one result, start with **the 15-dot loop**. Draw a network with
 
 ## What’s actually proved?
 
+**Everything below is WIP in Lean unless the full claim is marked Lean-proven.** A written proof, a published bound, and an independent search are useful evidence, but they don’t count as a finished Lean proof here.
+
 **Lean-proven** means the proof checker verifies the exact statement in the file. Think of it as a build that checks the mathematical claim, not just a test that samples a few inputs. **Search-checked** means an exhaustive program checked the cases outside Lean. **WIP** means the bigger question is still open here.
 
 | Result | Status | Why it matters, in plain English |
 | --- | --- | --- |
-| [15-dot loop: 23 links is optimal](stable-cycles/Stable15-note.md) | **Lean-proven construction + published lower bound** | You can lose any dot and keep a 15-dot loop. Nobody can build a network that does this with fewer than 23 links. |
-| [Same trick for infinitely many loop sizes](stable-cycles/family.md) | **Written proof, not in Lean** | The ladder design scales. You don’t have to invent a new graph every time. |
-| [Square sizes 1–10: 3 extras](square-tilings/PROOF.md) | **Lean-proven layout + search-checked minimum** | Three extra squares fill the gaps in a rectangle. The search rules out using fewer. |
-| [Square sizes 1–11: 4 extras](square-tilings/Tiling11.lean) | **Lean-proven layout + search-checked minimum** | The known layout takes four extras. Three or fewer don’t fit. |
-| [Square sizes 1–12: 3 extras](square-tilings/ADDENDUM.md) | **Lean-proven layout + search-checked minimum** | A size-12 square that counted as an extra before is required now. The rectangle still uses only 15 tiles. |
+| [15-dot loop: 23 links is optimal](stable-cycles/Stable15-note.md) | **Construction: Lean-proven. Minimum: WIP in Lean** | You can lose any dot and keep a 15-dot loop. Nobody can build a network that does this with fewer than 23 links. |
+| [Same trick for infinitely many loop sizes](stable-cycles/family.md) | **WIP in Lean (written proof)** | The ladder design scales. You don’t have to invent a new graph every time. |
+| [Square sizes 1–10: 3 extras](square-tilings/PROOF.md) | **Layout: Lean-proven. Minimum: WIP in Lean** | Three extra squares fill the gaps in a rectangle. The search rules out using fewer. |
+| [Square sizes 1–11: 4 extras](square-tilings/Tiling11.lean) | **Layout: Lean-proven. Minimum: WIP in Lean** | The known layout takes four extras. Three or fewer don’t fit. |
+| [Square sizes 1–12: 3 extras](square-tilings/ADDENDUM.md) | **Layout: Lean-proven. Minimum: WIP in Lean** | A size-12 square that counted as an extra before is required now. The rectangle still uses only 15 tiles. |
 | [Square sizes 1–13 and 1–14](square-tilings/A365236.lean) | **Lean-proven layouts; optimality WIP here** | Five extras work for 13 sizes, and four work for 14. This repo doesn’t certify that those are the fewest. |
-| [First 22 × 22 checkerboard case](checkerboard/README.md) | **Search-checked case; overall problem WIP** | One way of trying to place 34 dots without lining up three can’t work. |
-| [Second 22 × 22 checkerboard case](checkerboard/c652-r12-c13-a0/README.md) | **Lean-proven bounds + search-checked case; overall problem WIP** | Lean checks the bounds used to narrow the options. Independent searches then rule out all 255 remaining patterns in this case. |
+| [First 22 × 22 checkerboard case](checkerboard/README.md) | **WIP in Lean (search-checked case)** | One way of trying to place 34 dots without lining up three can’t work. |
+| [Second 22 × 22 checkerboard case](checkerboard/c652-r12-c13-a0/README.md) | **Bounds: Lean-proven. Full case: WIP in Lean** | Lean checks the bounds used to narrow the options. Independent searches then rule out all 255 remaining patterns in this case. |
 | [Erdős–Straus](requiem/README.md) | **WIP; intermediate results proven in Lean** | Can you always split 4/n into three fractions with 1 on top? Lean helps narrow the search to primes in 34 groups. That still leaves infinitely many primes. |
 
 ## Try it yourself
