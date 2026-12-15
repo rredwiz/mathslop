@@ -1,0 +1,139 @@
+=== Target ===
+'ES242.scale' depends on axioms: [propext, Quot.sound]
+'ES242.evenInput' depends on axioms: [propext, Quot.sound]
+'ES242.modThreeTwo' depends on axioms: [propext, Quot.sound]
+'ES242.mod24Thirteen' depends on axioms: [propext, Quot.sound]
+'ES242.outsideResidueOne' depends on axioms: [propext, Quot.sound]
+'ES242.iffResidueOne' depends on axioms: [propext, Quot.sound]
+'ES242.example28' does not depend on any axioms
+=== Reduction ===
+'ES242.primeReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.outside840' depends on axioms: [propext, Quot.sound]
+'ES242.iffPrime840' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== FactorPair ===
+'ES242.residual_iff_factorPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.erdosStraus_iff_factorPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.residual_iff_positiveFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.completion_iff_positiveFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.natCompletion_iff_positiveFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.leastDenominatorBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.erdosStraus_iff_boundedFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Requiem ===
+'ES242.full_iff_hardPrimeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Reduction9240 ===
+'ES242.Reduction9240.primeReduction' depends on axioms: [propext, Quot.sound]
+'ES242.Reduction9240.outside840' depends on axioms: [propext, Quot.sound]
+'ES242.Reduction9240.iffPrime840' depends on axioms: [propext, Quot.sound]
+'ES242.Reduction9240.outside9240' depends on axioms: [propext, Quot.sound]
+'ES242.Reduction9240.iffPrime9240' depends on axioms: [propext, Quot.sound]
+'ES242.Reduction9240.residueList_size' does not depend on any axioms
+'ES242.Reduction9240.main' depends on axioms: [propext, Quot.sound]
+=== Goal9240 ===
+'ES242.table9240_correct' does not depend on any axioms
+'ES242.samePrime9240' does not depend on any axioms
+'ES242.full_iff_hardPrimeFactors9240' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Channels9240 ===
+'ES242.Channels.pair_iff_single' depends on axioms: [propext, Quot.sound]
+'ES242.Channels.intPair_iff_pair' depends on axioms: [propext, Quot.sound]
+'ES242.Channels.bounded_iff_single' depends on axioms: [propext, Quot.sound]
+'ES242.Channels.hard_gt_four' depends on axioms: [propext, Quot.sound]
+'ES242.Channels.full_iff_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== SharpBound ===
+'ES242.Sharp.large_denominator' depends on axioms: [propext, Quot.sound]
+'ES242.Sharp.ordered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.Sharp.least_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.Sharp.fixed_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.Sharp.holds_iff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.Sharp.full_iff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.Sharp.shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.Sharp.full_iff_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TwoChannels ===
+'ES242.ratioSplit' depends on axioms: [propext, Quot.sound]
+'ES242.channelDirect' depends on axioms: [propext, Quot.sound]
+'ES242.channelReciprocal' depends on axioms: [propext, Quot.sound]
+=== TypeIIDescent ===
+'TypeIIDescent.cutoff' depends on axioms: [propext, Quot.sound]
+'TypeIIDescent.denominators' depends on axioms: [propext, Quot.sound]
+'TypeIIDescent.noSubproduct' depends on axioms: [propext, Quot.sound]
+'TypeIIDescent.factorCriterion' depends on axioms: [propext, Quot.sound]
+'TypeIIDescent.smallerFactor' depends on axioms: [propext, Quot.sound]
+'TypeIIDescent.reducedCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BridgeWave2 ===
+'ES242.typeII_holds' depends on axioms: [propext, Quot.sound]
+'ES242.sharedDirect_holds' depends on axioms: [propext, Quot.sound]
+'ES242.typeII_iff_sharedDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.typeII_via_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.sharedDirect_twoMultiples' depends on axioms: [propext, Quot.sound]
+'ES242.twoMultiples_sharedDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.typeII_iff_twoMultiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== AdaptiveLift ===
+'AdaptiveLift.blocked' depends on axioms: [propext, Quot.sound]
+'AdaptiveLift.no_lift' depends on axioms: [propext, Quot.sound]
+=== PruneTypeII ===
+'ES242.PruneTypeII.shrink_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.PruneTypeII.shrink_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.PruneTypeII.shrink_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.PruneTypeII.least_pruned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.PruneTypeII.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.PruneTypeII.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.PruneTypeII.to_solution' depends on axioms: [propext, Quot.sound]
+=== CutoffSharp ===
+'TypeIIDescent.shiftThreeWitness' depends on axioms: [propext, Quot.sound]
+'TypeIIDescent.shiftDichotomy' depends on axioms: [propext, Quot.sound]
+'TypeIIDescent.splitSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TypeIIDescent.cutoffSharp' depends on axioms: [propext, Quot.sound]
+'TypeIIDescent.sharpCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== HyperbolaSearch ===
+'TypeIIDescent.balancedSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TypeIIDescent.directWitness' depends on axioms: [propext, Quot.sound]
+'TypeIIDescent.hyperbolaLeast' depends on axioms: [propext, Quot.sound]
+'TypeIIDescent.hyperbolaSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Factor24 ===
+Factor24.lean:53:4: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects.
+Factor24.lean:55:4: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects.
+Factor24.lean:116:84: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects.
+Factor24.lean:117:91: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects.
+Factor24.lean:118:98: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects.
+Factor24.lean:119:99: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects.
+'Factor24.exactTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Factor24.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Factor24.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Factor24.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Factor24.lean:217:2: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects.
+Factor24.lean:227:89: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects.
+Factor24.lean:228:96: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects.
+Factor24.lean:229:103: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects.
+Factor24.lean:230:104: warning: The `grind` tactic is experimental and still under development. Avoid using it in production projects.
+'Factor24.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Factor24.gap2521' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Factor24.outside2521' depends on axioms: [propext]
+'Factor24.inside14401' depends on axioms: [propext]
+'Factor24.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== PAdicSplit ===
+'ES242.IsPrime.dvdProduct' depends on axioms: [propext]
+'ES242.primeDividesSome' depends on axioms: [propext, Quot.sound]
+'ES242.someDenominatorSmaller' depends on axioms: [propext, Quot.sound]
+'ES242.notDividesAll' depends on axioms: [propext, Quot.sound]
+'ES242.primeDenominatorSplit' depends on axioms: [propext, Quot.sound]
+'ES242.holds_iff_one_or_two' depends on axioms: [propext, Quot.sound]
+'ES242.oneMultiple_iff_reciprocal' depends on axioms: [propext, Quot.sound]
+=== NoPrimeSquare ===
+'ES242.smallTypeIICoefficient' depends on axioms: [propext, Quot.sound]
+'ES242.noPrimeSquare' depends on axioms: [propext, Quot.sound]
+=== PrimeChannelsComplete ===
+'ES242.extractReciprocal' depends on axioms: [propext, Quot.sound]
+'ES242.reciprocal_iff_one' depends on axioms: [propext, Quot.sound]
+'ES242.primeChannelsComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.full_iff_primeChannels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.reciprocal_bounded' depends on axioms: [propext, Quot.sound]
+=== CertificateOptimized ===
+'ESCertificate.targetPrime' depends on axioms: [propext, Quot.sound]
+'ESCertificate.noUniversal27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ESCertificate.witness' does not depend on any axioms
+'ESCertificate.exactMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Nine ===
+'ESCertificate.Nine.exactlyNine' depends on axioms: [propext, Quot.sound]
+=== ExactBridge ===
+'ES242.Example.capLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES242.Example.hardPrime' depends on axioms: [propext, Quot.sound]
+'ES242.Example.exactly54' depends on axioms: [propext, Classical.choice, Quot.sound]

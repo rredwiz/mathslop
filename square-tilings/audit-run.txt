@@ -1,0 +1,19 @@
+d=2 n=2 graphs=0 poles=0 hits=0 bags=0
+d=3 n=3 graphs=1 poles=3 hits=0 bags=0
+d=4 n=4 graphs=0 poles=0 hits=0 bags=0
+d=5 n=4 graphs=9 poles=54 hits=0 bags=0
+d=6 n=4 graphs=26 poles=156 hits=0 bags=0
+d=7 n=6 graphs=40 poles=376 hits=0 bags=0
+d=8 n=6 graphs=156 poles=1476 hits=0 bags=0
+d=9 n=6 graphs=1921 poles=26266 hits=0 bags=0
+d=10 n=8 graphs=1068 poles=15610 hits=0 bags=0
+d=11 n=9 graphs=7377 poles=148018 hits=0 bags=0
+d=12 n=9 graphs=30953 poles=622549 hits=0 bags=0
+d=13 n=10 graphs=219837 poles=5824623 hits=16 bags=1
+  15 30 1 2 2 3 4 5 5 6 6 7 8 9 10 
+d=14 n=10 graphs=850648 poles=22621436 hits=35 bags=5
+  15 45 1 2 2 3 4 5 5 6 6 7 8 9 10 15 
+  17 28 1 1 2 3 4 4 5 5 6 7 7 8 9 10 
+  25 27 1 2 2 3 4 5 5 6 6 7 8 9 10 15 
+  27 29 1 2 2 3 4 5 5 6 7 8 9 10 12 15 
+  30 45 1 2 2 3 4 5 5 6 6 7 8 9 10 30 

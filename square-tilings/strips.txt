@@ -1,0 +1,6 @@
+n=10 extras=0 rectangle cases=1 recursive calls=221 tilings=0
+n=10 extras=1 rectangle cases=9 recursive calls=28742 tilings=0
+n=10 extras=2 rectangle cases=343 recursive calls=4291623 tilings=0
+n=12 extras=0 rectangle cases=2 recursive calls=7089 tilings=0
+n=12 extras=1 rectangle cases=30 recursive calls=375710 tilings=0
+n=12 extras=2 rectangle cases=1143 recursive calls=113396165 tilings=0

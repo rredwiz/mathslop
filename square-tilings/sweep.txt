@@ -1,0 +1,8 @@
+Positive control passed: n=10, 15 by 30, extra sizes (2, 5, 6).
+n=10  extras=0  rectangles=1  states=17  survivors=0
+n=10  extras=1  rectangles=9  states=454  survivors=0
+n=10  extras=2  rectangles=343  states=26970  survivors=0
+Positive control passed: n=12, 21 by 36, extra sizes (3, 4, 9).
+n=12  extras=0  rectangles=2  states=161  survivors=0
+n=12  extras=1  rectangles=30  states=4509  survivors=0
+n=12  extras=2  rectangles=1143  states=263431  survivors=0
