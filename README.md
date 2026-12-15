@@ -6,20 +6,22 @@ I wanted to see what would happen if I threw some compute at math problems and m
 
 | What Lean proves | Why it’s cool |
 | --- | --- |
-| [A 23-link network keeps a 15-dot loop after any single dot is removed](stable-cycles/Stable15.lean) | Draw the network with 18 dots. Cross out whichever dot you want. There’s still a loop that goes through exactly 15 dots. |
+| [23 links is the minimum for a 15-dot loop that survives any single deletion](stable-cycles/Exact15.lean) | Draw the network with 18 dots. Cross out whichever dot you want. A 15-dot loop survives. Lean also proves that 22 links or fewer can never do this. |
+| [The ladder construction works for infinitely many loop sizes](stable-cycles/Ladder.lean) | Add columns to a ladder-shaped network. When one dot disappears, the loop can take a detour. Lean proves the construction works at every size in this family. |
 | [Squares of sizes 1–10 tile a 15 × 30 rectangle with 3 extras](square-tilings/Tiling10.lean) | Add squares of sizes 2, 5, and 6. Every cell is covered once, so there are no gaps or overlaps. |
 | [Squares of sizes 1–11 tile a 19 × 27 rectangle with 4 extras](square-tilings/Tiling11.lean) | One of each size from 1 to 11, plus three more 1s and a 2, fits exactly. |
 | [Squares of sizes 1–12 tile a 21 × 36 rectangle with 3 extras](square-tilings/Tiling12.lean) | The bigger set still fits with just 15 squares total. |
 | [Sizes 1–13 fit with 5 extras](square-tilings/Tiling13.lean) and [sizes 1–14 fit with 4](square-tilings/Tiling14.lean) | Both layouts use 18 squares. Lean checks every cell. |
 
-The claims above are **constructions**, not claims that the numbers are the smallest possible. A working layout does settle one narrower question: [five extras can’t be the minimum for sizes 1–10, because three already work](square-tilings/A365236.lean).
+The 15-dot theorem proves the **exact minimum**. The ladder and square-tiling rows prove that the constructions work, not that their counts are minimal. A working layout does settle one narrower question: [five extras can’t be the minimum for sizes 1–10, because three already work](square-tilings/A365236.lean).
 
 ## Run it
 
 Install [Lean through Elan](https://lean-lang.org/install/). The repo pins Lean 4.19.0. No mathlib needed.
 
 ```bash
-lean stable-cycles/Stable15.lean
+lean stable-cycles/Stable15.lean  # check the example
+# The full script also checks why fewer than 23 links are impossible.
 bash scripts/check-lean.sh
 ```
 
