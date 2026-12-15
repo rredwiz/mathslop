@@ -1,62 +1,41 @@
-# Math Slop
+# mathslop
 
-This is an AI-assisted math notebook. Each entry says what we found and why it matters. **Lean** is a proof checker. It verifies the exact statements in the proof files, not every claim on this page.
+I wanted to see if I could throw some compute at small open math problems and actually get something worth checking. This is the notebook. I’m coming at it from software, so the goal is to make it easy to understand what happened and rerun the checks yourself.
 
-## Running tally
+If you only read one result, start with **the 15-dot loop**. Draw a network with 18 dots and 23 links. Cross out any one dot. There’s still a loop that visits exactly 15 dots. Lean checks every deletion. A published lower bound says 22 links can’t do it, so 23 is the minimum.
 
-1. **23 links are enough to keep a 15-dot loop after any one dot disappears.** [Our 18-dot network always has a surviving loop. A published bound says no network can do it with fewer links.]
-2. **The same trick gives the minimum for infinitely many loop lengths.** [Add rungs to a ladder. If a dot goes missing, the loop can take a detour.]
-3. **Squares of sizes 1–10 need exactly 3 extra squares.** [Add squares of sides 2, 5 and 6 to fill a 15 × 30 rectangle. Two extras or fewer never work.]
-4. **Squares of sizes 1–11 need exactly 4 extras.** [A known layout uses 15 tiles. The search rules out every layout with 14 or fewer.]
-5. **Squares of sizes 1–12 need exactly 3 extras.** [The 21 × 36 layout still uses just 15 tiles. The size-12 square that would count as an extra under the 1–11 rules is now required.]
-6. **One 22 × 22 checkerboard case is ruled out.** [Squared-distance sums shrink this case to eight patterns, and exact searches reject them all. Many other cases remain.]
-7. **A second 22 × 22 checkerboard case is ruled out.** [Two searches tried all 255 allowed line-count patterns. In every one, some rule would break before placing 34 points.]
-8. **Erdős–Straus is still open.** [Lean verified that we only need to check primes in 34 groups. That’s still infinitely many numbers.]
+## What’s actually proved?
 
-## What is proved, and where?
+**Lean-proven** means the proof checker verifies the exact statement in the file. Think of it as a build that checks the mathematical claim, not just a test that samples a few inputs. **Search-checked** means an exhaustive program checked the cases outside Lean. **WIP** means the bigger question is still open here.
 
-### Loops that survive a missing dot
-A *cycle* is a loop that comes back to its starting dot without visiting any other dot twice. Different deletions can leave different loops. To prove the 15-cycle answer, we needed both halves: a graph that works with 23 lines and a reason no graph with fewer lines works.
+| Result | Status | Why it matters, in plain English |
+| --- | --- | --- |
+| [15-dot loop: 23 links is optimal](stable-cycles/Stable15-note.md) | **Lean-proven construction + published lower bound** | You can lose any dot and keep a 15-dot loop. Nobody can build a network that does this with fewer than 23 links. |
+| [Same trick for infinitely many loop sizes](stable-cycles/family.md) | **Written proof, not in Lean** | The ladder design scales. You don’t have to invent a new graph every time. |
+| [Square sizes 1–10: 3 extras](square-tilings/PROOF.md) | **Lean-proven layout + search-checked minimum** | Three extra squares fill the gaps in a rectangle. The search rules out using fewer. |
+| [Square sizes 1–11: 4 extras](square-tilings/Tiling11.lean) | **Lean-proven layout + search-checked minimum** | The known layout takes four extras. Three or fewer don’t fit. |
+| [Square sizes 1–12: 3 extras](square-tilings/ADDENDUM.md) | **Lean-proven layout + search-checked minimum** | A size-12 square that counted as an extra before is required now. The rectangle still uses only 15 tiles. |
+| [Square sizes 1–13 and 1–14](square-tilings/A365236.lean) | **Lean-proven layouts; optimality WIP here** | Five extras work for 13 sizes, and four work for 14. This repo doesn’t certify that those are the fewest. |
+| [First 22 × 22 checkerboard case](checkerboard/README.md) | **Search-checked case; overall problem WIP** | One way of trying to place 34 dots without lining up three can’t work. |
+| [Second 22 × 22 checkerboard case](checkerboard/c652-r12-c13-a0/README.md) | **Lean-proven bounds + search-checked case; overall problem WIP** | Lean checks the bounds used to narrow the options. Independent searches then rule out all 255 remaining patterns in this case. |
+| [Erdős–Straus](requiem/README.md) | **WIP; intermediate results proven in Lean** | Can you always split 4/n into three fractions with 1 on top? Lean helps narrow the search to primes in 34 groups. That still leaves infinitely many primes. |
 
-- [Proof note and lower bound](stable-cycles/Stable15-note.md)
-- [Lean certificate for the 23-edge graph](stable-cycles/Stable15.lean)
-- [Explicit surviving loops](stable-cycles/stable15_witness.json) and [independent Python checker](stable-cycles/stable15_verify.py)
-- [Written proof for the ladder family](stable-cycles/family.md) and [independent finite spot checks](stable-cycles/stable_family_audit.py). The infinite-family proof is not yet formalized in Lean.
+## Try it yourself
 
-Lean checks the construction, not the lower bound. The [2011 paper by Cichacz, Görlich, Zwonek and Żak](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v18i1p205) supplies the lower bound and explicitly left the 15-cycle case at 23 or 24. We did not find an earlier exact answer in the sources checked; that is not a claim of guaranteed priority.
-
-### Squares that fill a rectangle
-[OEIS A365236](https://oeis.org/A365236) asks how many extra integer-sided squares you need to pack one square of each side length 1 through n into a rectangle with no gaps or overlaps. Extras can repeat a size or be larger than n.
-
-- [Lean construction file](square-tilings/A365236.lean) and standalone certificates for [10](square-tilings/Tiling10.lean), [11](square-tilings/Tiling11.lean), and [12](square-tilings/Tiling12.lean).
-- [Why fewer are impossible](square-tilings/PROOF.md), with the [size-12 addendum](square-tilings/ADDENDUM.md).
-- [Exact search](square-tilings/lower.cpp), [independent replay](square-tilings/modular_replay.cpp), and a [separate small Python exclusion](square-tilings/SWEEP.md).
-
-Lean checks the layouts. For n = 10, a working layout with three extras already disproves the proposed minimum of five. Ruling out smaller counts for n = 10, 11 and 12 takes a separate exhaustive search outside Lean. For [n = 13](square-tilings/Tiling13.lean) and [n = 14](square-tilings/Tiling14.lean) we only have **upper bounds** here: five and four extras work, respectively, and the optimality checks are not included in this snapshot.
-
-### Two pieces of the 22 × 22 checkerboard
-Pick points of one checkerboard color with no three points on one straight line. The [upstream project](https://github.com/Grisha-Pochuev/monochromatic-no-three-in-line-solver/blob/main/START_HERE.md) knows 33 points are possible and asks whether 34 are possible.
-
-[Case c652-r12-c12-a1 and replay instructions](checkerboard/README.md). The first case is ruled out by exact search. In [case c652-r12-c13-a0](checkerboard/c652-r12-c13-a0/README.md), Lean checks the reasoning that narrows the search, and two independent programs reject all 255 remaining patterns. Neither result settles the whole board.
-
-### Requiem: what is missing?
-Erdős–Straus asks whether, for every integer n ≥ 2, we can write 4/n as the sum of three fractions whose numerators are 1 and whose denominators are positive integers. For example, 4/5 = 1/2 + 1/4 + 1/20.
-
-- [Exact remaining goal](requiem/Channels9240.lean): find a divisor passing one of two tests for every prime whose remainder after division by 9,240 is on [this list of 34 remainders](requiem/Goal9240.lean).
-- [Proof ladder and scope](requiem/README.md), [previous clean build log](requiem/LEAN-CHECK.txt), and [the exact 28th-try example](requiem/ExactBridge.lean).
-
-The reductions and the example are checked. **No file proves the full conjecture.**
-
-## Run the Lean proofs
-
-Install [Lean through Elan](https://lean-lang.org/install/). This repository pins Lean 4.19.0 and uses its standard library.
+Install [Lean through Elan](https://lean-lang.org/install/). The repo pins Lean 4.19.0. You don’t need mathlib.
 
 ```bash
+# Start here: check the 15-dot construction
+lean stable-cycles/Stable15.lean
+
+# Check every Lean file in the notebook
 bash scripts/check-lean.sh
 ```
 
-The script compiles the proof modules from source and prints their axiom dependencies. The first Requiem build can take a minute or two. The other replay scripts are documented in their own folders; they use Python 3 or a C++17 compiler.
+The search code runs separately. Start with the [tiling replay notes](square-tilings/SWEEP.md) or the two checkerboard case links above. Those replays use Python or C++, not Lean.
 
-## Before sharing any result
+## Sources and scope
 
-Keep the exact claim, checkable artifacts, earlier sources, and disclosure of AI assistance together. A timeout is not a proof. A verification of one case is not a verification of every case. These notes are for verification and discussion; they are not a claim of priority or peer review.
+- The [2011 stable-graphs paper](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v18i1p205) gives the lower bound and leaves 23 vs. 24 open in its concluding remarks. The [15-cycle proof note](stable-cycles/Stable15-note.md) links the source and explains how to check the construction.
+- The square puzzle is [OEIS A365236](https://oeis.org/A365236). The checkerboard cases come from the [upstream solver’s open-case list](https://github.com/Grisha-Pochuev/monochromatic-no-three-in-line-solver/blob/main/START_HERE.md).
+- This is AI-assisted work, shared so it can be checked. I’m not claiming priority or peer review. If you spot a wrong assumption, a missing case, or an earlier result, that’s useful feedback.
